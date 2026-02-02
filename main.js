@@ -135,6 +135,22 @@ girl.position.set(0, 0, 2);
 scene.add(girl);
 
 /* =======================================================================
+   BOOT / INITIALIZATION SYSTEM
+   ======================================================================= */
+
+const BOOT = {
+  step: 0,
+  ready: false,
+  element: document.getElementById("boot"),
+  text: document.querySelector("#boot p")
+};
+
+function bootLog(message) {
+  BOOT.text.textContent = message;
+}
+
+
+/* =======================================================================
    SECTION 7 — COMPANION CHARACTER (ROBO BOY)
    ======================================================================= */
 
