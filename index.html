@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ========================================================= -->
+  <!-- VALENTINE: FUTURISTIC CITY RACER                          -->
+  <!-- Professional Three.js Game Shell                          -->
+  <!-- ========================================================= -->
+
+  <title>Valentine: Neon Hearts</title>
+
+  <!-- ======================== -->
+  <!-- META                     -->
+  <!-- ======================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A futuristic Valentine-themed 3D racing experience">
+
+  <!-- ======================== -->
+  <!-- STYLES                   -->
+  <!-- ======================== -->
+  <style>
+
+    /* ---------------------------------------------------------
+       GLOBAL RESET
+    --------------------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ---------------------------------------------------------
+       CANVAS
+    --------------------------------------------------------- */
+    canvas {
+      display: block;
+    }
+
+    /* ---------------------------------------------------------
+       BOOT SCREEN
+    --------------------------------------------------------- */
+    #boot {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1a0026, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      color: #ff77cc;
+      flex-direction: column;
+      letter-spacing: 2px;
+    }
+
+    #boot h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px #ff33aa;
+    }
+
+    #boot p {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    /* ---------------------------------------------------------
+       HUD
+    --------------------------------------------------------- */
+    #hud {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: white;
+      z-index: 10;
+      font-size: 16px;
+      background: rgba(0,0,0,0.4);
+      padding: 14px 18px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(255,100,200,0.2);
+    }
+
+    #hud span {
+      color: #ff77cc;
+      font-weight: bold;
+    }
+
+    /* ---------------------------------------------------------
+       LEVEL BANNER
+    --------------------------------------------------------- */
+    #levelBanner {
+      position: fixed;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 42px;
+      color: #ff99dd;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-shadow: 0 0 40px #ff33aa;
+      pointer-events: none;
+    }
+
+    /* ---------------------------------------------------------
+       MESSAGE OVERLAY
+    --------------------------------------------------------- */
+    #messageOverlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.6);
+      z-index: 50;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+
+    #messageOverlay h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #ff77cc;
+    }
+
+    #messageOverlay p {
+      font-size: 18px;
+      max-width: 600px;
+      opacity: 0.9;
+    }
+
+    /* ---------------------------------------------------------
+       FADE
+    --------------------------------------------------------- */
+    #fade {
+      position: fixed;
+      inset: 0;
+      background: black;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2s ease;
+      z-index: 200;
+    }
+
+    /* ---------------------------------------------------------
+       FOOTER (DEV MODE)
+    --------------------------------------------------------- */
+    #footer {
+      position: fixed;
+      bottom: 10px;
+      right: 14px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      z-index: 5;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================= -->
+  <!-- BOOT SCREEN                                              -->
+  <!-- ========================================================= -->
+  <div id="boot">
+    <h1>VALENTINE</h1>
+    <p>Initializing Neon City...</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HUD                                                      -->
+  <!-- ========================================================= -->
+  <div id="hud">
+    Level: <span id="hudLevel">1</span><br>
+    Hearts: <span id="hudHearts">0</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LEVEL BANNER                                             -->
+  <!-- ========================================================= -->
+  <div id="levelBanner"></div>
+
+  <!-- ========================================================= -->
+  <!-- MESSAGE OVERLAY                                          -->
+  <!-- ========================================================= -->
+  <div id="messageOverlay">
+    <h2 id="messageTitle"></h2>
+    <p id="messageText"></p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FADE                                                     -->
+  <!-- ========================================================= -->
+  <div id="fade"></div>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                   -->
+  <!-- ========================================================= -->
+  <div id="footer">
+    Valentine Neon Hearts · Three.js
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- THREE.JS                                                 -->
+  <!-- ========================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- ========================================================= -->
+  <!-- MAIN GAME                                                -->
+  <!-- ========================================================= -->
+  <script src="main.js"></script>
+
+</body>
+</html>
